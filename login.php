@@ -1,0 +1,6 @@
+<?php
+require_once 'includes.php';$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$s=$pdo->prepare("SELECT * FROM users WHERE email=?");$s->execute([$_POST['email']??'']);$u=$s->fetch();
+if($u && password_verify($_POST['password']??'',$u['password_hash'])){session_regenerate_id(true);$_SESSION['user']=['id'=>(int)$u['id'],'name'=>$u['name'],'email'=>$u['email'],'role'=>$u['role']];header('Location: dashboard.php');exit;} $error='Incorrect email or password.';}
+$page_title='Log in';include 'header.php';?>
+<section class="section"><div class="container" style="max-width:540px"><div class="form-card"><h2 class="section-title">Welcome back</h2><?php if($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?><form method="post"><input type="hidden" name="csrf" value="<?= csrf_token() ?>"><label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" required><label class="form-label">Password</label><input class="form-control mb-4" type="password" name="password" required><button class="btn btn-brand w-100">Log in</button></form><p class="mt-3">New here? <a href="register.php">Create account</a></p></div></div></section><?php include 'footer.php';?>

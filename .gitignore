@@ -1,0 +1,13 @@
+# Database credentials
+config.php
+.env
+.env.*
+!.env.example
+
+# Dependencies
+vendor/
+node_modules/
+
+# Logs and system files
+*.log
+.DS_Store
